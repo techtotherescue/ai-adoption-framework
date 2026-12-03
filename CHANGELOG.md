@@ -8,6 +8,25 @@ text: see RELEASING.md. Each release records the authors' approval here. A
 patch or minor release needs one author's approval; a major release needs
 both.
 
+## 9.4.0 — 2026-12-03
+
+Changes: v9.4, a minor release; the same separate answers give the same
+result.
+
+- **Answering together: the team chooses the entries.** An entry that
+  touches the people served, or decides or helps decide something about a
+  specific person, is no longer chosen before any other: a tool recommends
+  it and says why, and the people who take part decide (§2). A result from
+  answering together names every such entry that was not chosen, because
+  no gate for the people served is checked on it (§2, §10). The rule of
+  9.3.0 had not been applied to any result when this release replaced it.
+
+`v9.json` is unchanged; the identifiers are unchanged.
+
+SHA-256: c044997ad8041473711690dc348f5fb0e4a445f8d4bdcb1217f7f21d40b9c4fd
+
+Approved: TODO
+
 ## 9.3.0 — 2026-12-03
 
 Changes: v9.3, a minor release; the same separate answers give the same

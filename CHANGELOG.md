@@ -25,7 +25,7 @@ result.
 
 SHA-256: c044997ad8041473711690dc348f5fb0e4a445f8d4bdcb1217f7f21d40b9c4fd
 
-Approved: TODO
+Approved: Radosław Taraszka (PR #18)
 
 ## 9.3.0 — 2026-12-03
 

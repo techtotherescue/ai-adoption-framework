@@ -8,6 +8,28 @@ text: see RELEASING.md. Each release records the authors' approval here. A
 patch or minor release needs one author's approval; a major release needs
 both.
 
+## 9.3.0 — 2026-12-03
+
+Changes: v9.3, a minor release; the same separate answers give the same
+result.
+
+- **Answering together.** After people have answered separately, at least
+  two of them may go through their answers together and agree on one
+  answer to every question answered differently. This gives a new result,
+  read by its own rules (§2): the agreed answers replace the answers given
+  differently; the people who take part choose the entries the result
+  reads, those that touch the people served first; a stage-line fact from
+  a chosen entry counts as stated by everyone who takes part; and the
+  team's agreement is met by the people who take part. Within such a
+  result these rules replace the rules that need two people's own lists.
+  §8 and §10 say what such a result shows.
+
+`v9.json` is unchanged; the identifiers are unchanged.
+
+SHA-256: ab5cccf12004720fa4f6f4b78b6310559943cae0b7f5b4c32eaffbb933b6bd4d
+
+Approved: TODO
+
 ## 9.2.0 — 2026-11-27
 
 Changes: v9.2, a minor release; the same answers give the same result.

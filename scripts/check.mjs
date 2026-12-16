@@ -448,9 +448,11 @@ function checkMajor(root, major) {
 /**
  * The text a `where` path points to: the body of "## <H2>" › "### <H3>",
  * narrowed, when the path has a third part, to the paragraph that opens
- * with that bold label and what follows it up to the next bold label. With
- * no label, the body stops at the first bold label, so a placement table is
- * read without the checklists below it.
+ * with that bold label and what follows it up to the next bold label or
+ * "#### " heading. With no label, the body stops at the first of these, so a
+ * placement table is read without the checklists below it. A third part
+ * that names a "#### " heading under the H3 is a subsection instead: its
+ * body runs from that heading to the next heading, bold labels included.
  */
 function resolveWhere(md, where) {
   const [h2Text, h3Text, label] = where.split(" › ");
@@ -466,10 +468,37 @@ function resolveWhere(md, where) {
     .split("\n")
     .slice(1);
   const labelAt = (l) => l.match(/^\*\*([^*]+?)\.?\*\*/)?.[1];
+  const sub = label ? lines.findIndex((l) => subsectionAt(l) === label) : -1;
+  if (sub >= 0) {
+    const end = lines.findIndex((l, i) => i > sub && /^#{1,4} /.test(l));
+    return lines.slice(sub, end < 0 ? undefined : end);
+  }
   const start = label ? lines.findIndex((l) => labelAt(l) === label) : 0;
   if (start < 0) return null;
-  const end = lines.findIndex((l, i) => i > start && labelAt(l) !== undefined);
+  const end = lines.findIndex(
+    (l, i) =>
+      i > start && (labelAt(l) !== undefined || subsectionAt(l) !== undefined),
+  );
   return lines.slice(start, end < 0 ? undefined : end);
+}
+
+/** The title of a "#### " subsection heading, or undefined. */
+function subsectionAt(line) {
+  return line.match(/^#### (.+)$/)?.[1].trim();
+}
+
+/**
+ * Whether a `where` path ends in a "#### " subsection rather than a bold
+ * label. A subsection states its conditions' `applies` clause once, in its
+ * own text, so its rows hold the condition's text alone.
+ */
+function isSubsection(md, where) {
+  const label = where.split(" › ")[2];
+  return (
+    !!label &&
+    md.split("\n").some((l) => subsectionAt(l) === label) &&
+    !!resolveWhere(md, where)
+  );
 }
 
 function checkLocated(md, data, major, typed) {
@@ -563,7 +592,8 @@ function checkLocated(md, data, major, typed) {
  * in each row. A row can hold several conditions that count as one: they
  * name, as `condition`, the id of one of them. A condition that applies
  * only in some cases carries the clause as `applies` ("Where …"), and its
- * row reads "<applies>: <text>".
+ * row reads "<applies>: <text>", except in a "#### " subsection, whose own
+ * text states the clause once: there the row reads "<text>".
  */
 function checkTyped(md, data, major) {
   const { conditions, lists, roles } = data;
@@ -572,7 +602,10 @@ function checkTyped(md, data, major) {
   const steps = [
     ...between(md, /^## 4\. /m, /^## 5\./m).matchAll(/^### Step (\d+):/gm),
   ].map((m) => Number(m[1]));
-  const full = (c) => (c.applies ? `${c.applies}: ${c.text}` : c.text);
+  const full = (c) =>
+    c.applies && !isSubsection(md, c.where ?? "")
+      ? `${c.applies}: ${c.text}`
+      : c.text;
   const listOrder = (c) => lists.findIndex((l) => l.list === c.list);
   const num = (c) => Number(c.id.slice(c.id.lastIndexOf(".") + 1));
   const ids = (c) => c.map((x) => x.id).join(", ");

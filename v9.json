@@ -658,7 +658,7 @@
       "list": "S4.exposure",
       "text": "participation by affected users or credible representatives;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -668,7 +668,7 @@
       "list": "S4.exposure",
       "text": "documented limits on automated decisions;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -678,7 +678,7 @@
       "list": "S4.exposure",
       "text": "qualified and accountable human review;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -688,7 +688,7 @@
       "list": "S4.exposure",
       "text": "a clear method to question, correct, or appeal outcomes where relevant;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -698,7 +698,7 @@
       "list": "S4.exposure",
       "text": "testing for exclusion, bias, and differential harm;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 4
@@ -708,7 +708,7 @@
       "list": "S4.exposure",
       "text": "communication that makes the role of AI understandable;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -718,7 +718,7 @@
       "list": "S4.exposure",
       "text": "safeguards appropriate to the political and surveillance environment.",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Placement › Readiness checklist",
+      "where": "Stage 3: Systematizing › Placement › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6

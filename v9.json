@@ -638,7 +638,7 @@
     {
       "id": "S4.gate.17",
       "list": "S4.gate",
-      "text": "An estimate of running costs at expected use, including tools, staff time, and maintenance; who will pay for it and run it when that funding ends; and how the work can be scaled back or stopped safely.",
+      "text": "A plan for continuing the work when it ends.",
       "applies": "Where the deployment depends on temporary funding",
       "where": "Stage 4: Innovating › Readiness checklist",
       "role": "readiness",

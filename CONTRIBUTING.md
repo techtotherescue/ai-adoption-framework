@@ -4,6 +4,17 @@ The framework's authors decide every change ([README](README.md), Who changes
 it). This file says what a proposal needs, so the authors can judge it and the
 tools that read the framework can follow it.
 
+## Before proposing a rule change
+
+Do not change a stage rule just because a factor appears often in the
+research. First test whether the change helps teams identify a real gap or
+choose a better next step. Keep safeguards that address harm even when
+adoption studies rarely measure them.
+
+A change that makes a condition harder to meet moves organizations to a lower
+stage. Say which organizations it would move, and why their new placement is
+more accurate.
+
 ## What to put in the issue
 
 - What changes: the current text and the proposed text.

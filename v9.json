@@ -159,8 +159,9 @@
       "id": "S3.def.1",
       "list": "S3.def",
       "text": "AI use becomes expected in selected areas rather than exceptional.",
-      "where": "Stage 3: Systematizing › Placement",
-      "role": "stage_line",
+      "where": "Stage 3: Systematizing › Readiness checklist",
+      "role": "readiness",
+      "domain": "people_workflows_change",
       "loop_step": 6
     },
     {

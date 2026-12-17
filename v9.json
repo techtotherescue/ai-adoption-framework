@@ -364,7 +364,7 @@
     {
       "id": "S3.signal.4",
       "list": "S3.signal",
-      "text": "Safe-use and data-handling norms.",
+      "text": "Safe-use and data-handling rules that staff know and follow.",
       "where": "Stage 3: Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
@@ -637,7 +637,7 @@
     {
       "id": "S4.gate.17",
       "list": "S4.gate",
-      "text": "A plan for continuing the work when it ends.",
+      "text": "An estimate of running costs at expected use, including tools, staff time, and maintenance; who will pay for it and run it when that funding ends; and how the work can be scaled back or stopped safely.",
       "applies": "Where the deployment depends on temporary funding",
       "where": "Stage 4: Innovating › Readiness checklist",
       "role": "readiness",

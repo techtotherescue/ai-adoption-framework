@@ -60,7 +60,7 @@
     {
       "list": "S5.def",
       "name": "Stage 5: placement, requirements, and typical traits",
-      "count": 8
+      "count": 9
     },
     {
       "list": "S3.signal",
@@ -343,6 +343,15 @@
       "domain": "resources_sustainability",
       "loop_step": 6,
       "condition": "S5.guardrail.3"
+    },
+    {
+      "id": "S5.def.9",
+      "list": "S5.def",
+      "text": "Safeguards that someone checks regularly, with a plan for when one fails.",
+      "where": "Stage 5: Enabling › Readiness checklist",
+      "role": "readiness",
+      "domain": "governance_risk",
+      "loop_step": 6
     },
     {
       "id": "S3.signal.2",

@@ -41,8 +41,9 @@
  *   - a condition carries a domain and a loop_step exactly when its role
  *     says so; a loop_step is a step §4 names. Only the team's agreement
  *     has no step: the conditions without one share one `applies` clause;
- *   - every table holding conditions has "Domain" and "Loop step" columns,
- *     and each condition's row shows its domain (the first word of the
+ *   - every table holding conditions has "Domain" (or "Belongs to") and
+ *     "Loop step" columns, and each condition's row shows its domain (the
+ *     first word of the
  *     domain's name; "Stage line" for the stage line; "—" otherwise) and its
  *     step ("—" for none);
  *   - a placement table's "Identifier" column names the condition(s) in
@@ -482,6 +483,14 @@ function resolveWhere(md, where) {
   return lines.slice(start, end < 0 ? undefined : end);
 }
 
+/**
+ * The name of a table's domain column: "Domain", or "Belongs to" in a
+ * placement table that also holds the stage line. Undefined if neither.
+ */
+function domainColumn(header) {
+  return ["Domain", "Belongs to"].find((h) => header.includes(h));
+}
+
 /** The title of a "#### " subsection heading, or undefined. */
 function subsectionAt(line) {
   return line.match(/^#### (.+)$/)?.[1].trim();
@@ -587,7 +596,9 @@ function checkLocated(md, data, major, typed) {
  * From v8 on, `roles` maps each role to { description, table, domain,
  * loop_step }: whether its conditions sit in table rows, and whether each
  * carries a capacity domain and an Adoption Loop step. In v<major>.md every
- * table holding conditions has "Domain" and "Loop step" columns; a
+ * table holding conditions has "Domain" and "Loop step" columns; from 9.5.0
+ * a placement table names its domain column "Belongs to", since it also
+ * holds the stage line, which belongs to no domain. A
  * placement table also has an "Identifier" column naming the condition(s)
  * in each row. A row can hold several conditions that count as one: they
  * name, as `condition`, the id of one of them. A condition that applies
@@ -709,7 +720,7 @@ function checkTyped(md, data, major) {
       rows.map(
         (r) =>
           r.cells.length === r.header.length &&
-          r.header.includes("Domain") &&
+          !!domainColumn(r.header) &&
           r.header.includes("Loop step"),
       ),
     );
@@ -769,7 +780,7 @@ function checkTyped(md, data, major) {
             : "—",
         String(c.loop_step ?? "—"),
       ];
-      const got = ["Domain", "Loop step"].map(
+      const got = [domainColumn(r.header), "Loop step"].map(
         (h) => r.cells[r.header.indexOf(h)],
       );
       check(

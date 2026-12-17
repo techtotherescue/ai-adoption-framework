@@ -1,0 +1,42 @@
+# Proposing a change to the framework
+
+The framework's authors decide every change ([README](README.md), Who changes
+it). This file says what a proposal needs, so the authors can judge it and the
+tools that read the framework can follow it.
+
+## What to put in the issue
+
+- What changes: the current text and the proposed text.
+- Which conditions and sections it touches, by identifier ([README](README.md),
+  Citing a condition).
+- Whether the same answers could give a different result. If they could, the
+  release is major ([RELEASING.md](RELEASING.md), Release types).
+- An organization whose result the change affects, or why none is affected.
+
+## What a change touches
+
+A new or changed condition:
+
+- its row in the stage's table in §5, with a How to check question that asks
+  one thing;
+- its entry in `v<N>.json` under `conditions` (identifier, list, text, where,
+  role, domain, Adoption Loop step) and its list's count under `lists`;
+- a new identifier in its family; a retired identifier is never reused;
+- in a major release, a crosswalk entry when its text changes.
+
+A new capacity domain:
+
+- a row in the §6 table, with its diagnostic question and typical support
+  pathways;
+- its observable indicators in §6;
+- its conditions in the lists of Stages 3, 4 and 5;
+- a check that the order of recommendations in §7 still holds.
+
+Run `node scripts/check.mjs`: it checks that the text and `v<N>.json` agree.
+
+## What it means for tools that read the framework
+
+Each tool reviews a release on its own side ([RELEASING.md](RELEASING.md)). A
+new or changed condition that counts toward a stage, and any new domain, needs
+work in each tool before the tool can use the release. The Navigator, for
+example, has to read each such condition from its answers.

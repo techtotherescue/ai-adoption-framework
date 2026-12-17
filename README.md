@@ -50,7 +50,8 @@ retired.
 ## Who changes it
 
 The authors are Jacek Siadkowski and Radosław Taraszka, both of Tech To The
-Rescue. A change starts as a proposal to them: open an issue. Releases follow
+Rescue. A change starts as a proposal to them: open an issue.
+[CONTRIBUTING.md](CONTRIBUTING.md) says what a proposal needs. Releases follow
 [RELEASING.md](RELEASING.md).
 
 ## Licence

@@ -249,7 +249,7 @@
     {
       "id": "S4.def.4",
       "list": "S4.def",
-      "text": "The workflow operates repeatedly outside a temporary demo environment.",
+      "text": "The workflow runs in normal operations, not as a demo or a pilot limited in time or scale.",
       "where": "Innovating › Placement",
       "role": "stage_line",
       "loop_step": 6
@@ -275,7 +275,7 @@
     {
       "id": "S4.def.7",
       "list": "S4.def",
-      "text": "Beneficiary-facing deployment may exist, but it is not required.",
+      "text": "AI that reaches the people served may exist, but it is not required.",
       "where": "Innovating › What it looks like › Typical traits",
       "role": "trait"
     },
@@ -431,7 +431,8 @@
     {
       "id": "S3.signal.8",
       "list": "S3.signal",
-      "text": "Explicit map of changing tasks, roles, review, and exceptions.",
+      "text": "An explicit map of changing tasks, roles, review, and exceptions.",
+      "applies": "Where AI is part of shared work",
       "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",

@@ -14,8 +14,8 @@ leadership and ownership to resources and sustainability.
 **9.4.0**, released 2026-12-03.
 
 - [`v9.md`](v9.md): the framework text.
-- [`v9.json`](v9.json): its 87 identifiers, each with where it sits in the
-  text and its role (what places an organization at Stage 1, a condition
+- [`v9.json`](v9.json): its 91 identifiers, each with where it sits in the
+  text and its role (what places an organization at Resisting, a condition
   on the stage line, a deciding condition, a readiness condition, or a
   typical trait), and, where the role takes them, its capacity domain and
   Adoption Loop step. It also holds the crosswalk from every v8
@@ -37,11 +37,11 @@ cited by its heading instead.
 
 | Family           | What it lists in v9                                              |
 | ---------------- | ---------------------------------------------------------------- |
-| `S<n>.def.k`     | Stage `n` (1 through 5): reached when, requirements, traits      |
-| `S3.signal.k`    | Stage 3 readiness checklist                                      |
-| `S4.gate.k`      | Stage 4: two requirements and the readiness checklist            |
-| `S4.exposure.k`  | Stage 3 gates for the people the organization serves             |
-| `S5.guardrail.k` | Stage 5: reached when, requirements, and the readiness checklist |
+| `S<n>.def.k`     | The `n`th stage, from 1 (Resisting) to 5 (Enabling): reached when, requirements, traits |
+| `S3.signal.k`    | Systematizing readiness checklist                                |
+| `S4.gate.k`      | Innovating: two requirements and the readiness checklist         |
+| `S4.exposure.k`  | Systematizing gates for the people the organization serves       |
+| `S5.guardrail.k` | Enabling: reached when, requirements, and the readiness checklist |
 
 v7 also had `flag.<domain>.k`, its fragility flags, and v6 had
 `T12`/`T23`/`T34`/`T45`.k, its recommended stage transitions; both are
@@ -50,7 +50,8 @@ retired.
 ## Who changes it
 
 The authors are Jacek Siadkowski and Radosław Taraszka, both of Tech To The
-Rescue. A change starts as a proposal to them: open an issue. Releases follow
+Rescue. A change starts as a proposal to them: open an issue.
+[CONTRIBUTING.md](CONTRIBUTING.md) says what a proposal needs. Releases follow
 [RELEASING.md](RELEASING.md).
 
 ## Licence

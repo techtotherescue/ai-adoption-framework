@@ -41,8 +41,9 @@
  *   - a condition carries a domain and a loop_step exactly when its role
  *     says so; a loop_step is a step §4 names. Only the team's agreement
  *     has no step: the conditions without one share one `applies` clause;
- *   - every table holding conditions has "Domain" and "Loop step" columns,
- *     and each condition's row shows its domain (the first word of the
+ *   - every table holding conditions has "Domain" (or "Belongs to") and
+ *     "Loop step" columns, and each condition's row shows its domain (the
+ *     first word of the
  *     domain's name; "Stage line" for the stage line; "—" otherwise) and its
  *     step ("—" for none);
  *   - a placement table's "Identifier" column names the condition(s) in
@@ -52,6 +53,10 @@
  *   - conditions that one row merges into one name carry, as `condition`,
  *     the id of one of them; they share one row, role, domain, and step;
  *   - ids may also skip a number an earlier major's crosswalk retired.
+ *   - the number of conditions per stage (§5's opening table), per domain
+ *     (the "Conditions" column of the §6 domain table) and on the stage
+ *     line matches the data, a merged condition counting once. Required
+ *     from v10 on.
  *
  * Then the CHANGELOG.md release record:
  *   - release headings read "## X.Y.Z — YYYY-MM-DD" (em dash) and every
@@ -320,6 +325,7 @@ function checkMajor(root, major) {
   const h2Headings = [...md.matchAll(/^## (.+)$/gm)];
   if (located) checkLocated(md, data, major, typed);
   if (typed) checkTyped(md, data, major);
+  if (typed) checkCounts(md, data, major);
   for (const list of located ? [] : lists) {
     const parts = list.heading.split(" › ");
     if (parts.length !== 2) {
@@ -448,9 +454,11 @@ function checkMajor(root, major) {
 /**
  * The text a `where` path points to: the body of "## <H2>" › "### <H3>",
  * narrowed, when the path has a third part, to the paragraph that opens
- * with that bold label and what follows it up to the next bold label. With
- * no label, the body stops at the first bold label, so a placement table is
- * read without the checklists below it.
+ * with that bold label and what follows it up to the next bold label or
+ * "#### " heading. With no label, the body stops at the first of these, so a
+ * placement table is read without the checklists below it. A third part
+ * that names a "#### " heading under the H3 is a subsection instead: its
+ * body runs from that heading to the next heading, bold labels included.
  */
 function resolveWhere(md, where) {
   const [h2Text, h3Text, label] = where.split(" › ");
@@ -466,10 +474,45 @@ function resolveWhere(md, where) {
     .split("\n")
     .slice(1);
   const labelAt = (l) => l.match(/^\*\*([^*]+?)\.?\*\*/)?.[1];
+  const sub = label ? lines.findIndex((l) => subsectionAt(l) === label) : -1;
+  if (sub >= 0) {
+    const end = lines.findIndex((l, i) => i > sub && /^#{1,4} /.test(l));
+    return lines.slice(sub, end < 0 ? undefined : end);
+  }
   const start = label ? lines.findIndex((l) => labelAt(l) === label) : 0;
   if (start < 0) return null;
-  const end = lines.findIndex((l, i) => i > start && labelAt(l) !== undefined);
+  const end = lines.findIndex(
+    (l, i) =>
+      i > start && (labelAt(l) !== undefined || subsectionAt(l) !== undefined),
+  );
   return lines.slice(start, end < 0 ? undefined : end);
+}
+
+/**
+ * The name of a table's domain column: "Domain", or "Belongs to" in a
+ * placement table that also holds the stage line. Undefined if neither.
+ */
+function domainColumn(header) {
+  return ["Domain", "Belongs to"].find((h) => header.includes(h));
+}
+
+/** The title of a "#### " subsection heading, or undefined. */
+function subsectionAt(line) {
+  return line.match(/^#### (.+)$/)?.[1].trim();
+}
+
+/**
+ * Whether a `where` path ends in a "#### " subsection rather than a bold
+ * label. A subsection states its conditions' `applies` clause once, in its
+ * own text, so its rows hold the condition's text alone.
+ */
+function isSubsection(md, where) {
+  const label = where.split(" › ")[2];
+  return (
+    !!label &&
+    md.split("\n").some((l) => subsectionAt(l) === label) &&
+    !!resolveWhere(md, where)
+  );
 }
 
 function checkLocated(md, data, major, typed) {
@@ -558,12 +601,15 @@ function checkLocated(md, data, major, typed) {
  * From v8 on, `roles` maps each role to { description, table, domain,
  * loop_step }: whether its conditions sit in table rows, and whether each
  * carries a capacity domain and an Adoption Loop step. In v<major>.md every
- * table holding conditions has "Domain" and "Loop step" columns; a
+ * table holding conditions has "Domain" and "Loop step" columns; from 9.5.0
+ * a placement table names its domain column "Belongs to", since it also
+ * holds the stage line, which belongs to no domain. A
  * placement table also has an "Identifier" column naming the condition(s)
  * in each row. A row can hold several conditions that count as one: they
  * name, as `condition`, the id of one of them. A condition that applies
  * only in some cases carries the clause as `applies` ("Where …"), and its
- * row reads "<applies>: <text>".
+ * row reads "<applies>: <text>", except in a "#### " subsection, whose own
+ * text states the clause once: there the row reads "<text>".
  */
 function checkTyped(md, data, major) {
   const { conditions, lists, roles } = data;
@@ -572,7 +618,10 @@ function checkTyped(md, data, major) {
   const steps = [
     ...between(md, /^## 4\. /m, /^## 5\./m).matchAll(/^### Step (\d+):/gm),
   ].map((m) => Number(m[1]));
-  const full = (c) => (c.applies ? `${c.applies}: ${c.text}` : c.text);
+  const full = (c) =>
+    c.applies && !isSubsection(md, c.where ?? "")
+      ? `${c.applies}: ${c.text}`
+      : c.text;
   const listOrder = (c) => lists.findIndex((l) => l.list === c.list);
   const num = (c) => Number(c.id.slice(c.id.lastIndexOf(".") + 1));
   const ids = (c) => c.map((x) => x.id).join(", ");
@@ -676,7 +725,7 @@ function checkTyped(md, data, major) {
       rows.map(
         (r) =>
           r.cells.length === r.header.length &&
-          r.header.includes("Domain") &&
+          !!domainColumn(r.header) &&
           r.header.includes("Loop step"),
       ),
     );
@@ -736,7 +785,7 @@ function checkTyped(md, data, major) {
             : "—",
         String(c.loop_step ?? "—"),
       ];
-      const got = ["Domain", "Loop step"].map(
+      const got = [domainColumn(r.header), "Loop step"].map(
         (h) => r.cells[r.header.indexOf(h)],
       );
       check(
@@ -756,6 +805,100 @@ function checkTyped(md, data, major) {
       );
     }
   }
+}
+
+/** The data rows of the markdown table whose header line starts with `header`, as cells. */
+function tableAfter(src, header) {
+  const lines = src.split("\n");
+  const at = lines.findIndex((l) => l.startsWith(header));
+  if (at < 0) return null;
+  const rows = [];
+  for (const l of lines.slice(at + 2)) {
+    if (!l.startsWith("|")) break;
+    rows.push(l.split("|").slice(1, -1).map((c) => c.trim()));
+  }
+  return rows;
+}
+
+const leadingInt = (cell) => Number(cell.match(/^\d+/)?.[0] ?? NaN);
+
+/** The stages in order. From v10 the framework names them and numbers none. */
+const STAGE_NAMES = ["Resisting", "Exploring", "Systematizing", "Innovating", "Enabling"];
+
+/** A stage's number from "Stage 3", "Stage 3: Systematizing", "3 Systematizing" or "Systematizing". */
+const stageNumber = (s) => {
+  const n = s.match(/^(?:Stage )?(\d+)/)?.[1];
+  if (n) return Number(n);
+  const i = STAGE_NAMES.indexOf(s.trim());
+  return i < 0 ? NaN : i + 1;
+};
+
+/**
+ * How many conditions each stage and each domain has, as v<N>.md states them
+ * (§5's opening table, the "Conditions" column of the §6 domain table, and
+ * the sentence on the stage line), against v<N>.json. A merged condition is
+ * one row, so it counts once. Required from v10 on; an earlier major is
+ * checked only if it has the tables.
+ */
+function checkCounts(md, data, major) {
+  const domainNames = DOMAIN_NAMES_BY_MAJOR[major] ?? {};
+  const rows = data.conditions.filter((c) => (c.condition ?? c.id) === c.id);
+  const stageOf = (c) => stageNumber(c.where?.split(":")[0].split(" › ")[0] ?? "");
+  const count = (f) => rows.filter(f).length;
+
+  const stages = tableAfter(
+    between(md, /^## 5\. /m, /^## (Stage 1|Resisting)\b/m),
+    "| Stage | Stage line | Other deciding conditions | Readiness conditions |",
+  );
+  const domains = tableAfter(
+    between(md, /^## 6\. Adoption Capacity Domains/m, /^## 7\./m),
+    "| Capacity domain | Conditions |",
+  );
+  if (major < 10 && !stages && !domains) return;
+  check(
+    `v${major}: §5 opens with a table of conditions per stage`,
+    !!stages,
+    'no "| Stage | Stage line | Other deciding conditions | Readiness conditions |" table',
+  );
+  check(
+    `v${major}: the §6 domain table has a "Conditions" column`,
+    !!domains,
+    'no "| Capacity domain | Conditions |" table',
+  );
+
+  const roles = ["stage_line", "deciding", "readiness"];
+  const wrong = [];
+  const inJson = [...new Set(rows.filter((c) => roles.includes(c.role)).map(stageOf))];
+  const inTable = (stages ?? []).map((r) => stageNumber(r[0]));
+  for (const s of inJson) if (!inTable.includes(s)) wrong.push(`Stage ${s}: no row`);
+  for (const r of stages ?? []) {
+    const s = stageNumber(r[0]);
+    roles.forEach((role, i) => {
+      const want = count((c) => stageOf(c) === s && c.role === role);
+      if (leadingInt(r[i + 1] ?? "") !== want) wrong.push(`Stage ${s} ${role}: ${r[i + 1]}, v${major}.json has ${want}`);
+    });
+    const gates = (r[3] ?? "").match(/of which (\d+) are the gates for the people served/);
+    if (gates) {
+      const want = count(
+        (c) => stageOf(c) === s && c.role === "readiness" && c.where.endsWith("› Gates For The People Served"),
+      );
+      if (Number(gates[1]) !== want) wrong.push(`Stage ${s} gates: ${gates[1]}, v${major}.json has ${want}`);
+    }
+  }
+  for (const r of domains ?? []) {
+    const slug = Object.keys(domainNames).find((k) => domainNames[k] === r[0]);
+    const want = count((c) => c.domain === slug && ["deciding", "readiness"].includes(c.role));
+    if (!slug || leadingInt(r[1]) !== want) wrong.push(`${r[0]}: ${r[1]}, v${major}.json has ${want}`);
+  }
+  const line = md.match(/The (\d+) stage-line conditions belong to no domain/);
+  const lineWant = count((c) => c.role === "stage_line");
+  if (domains && Number(line?.[1]) !== lineWant)
+    wrong.push(`stage line: ${line ? line[1] : 'no sentence "The N stage-line conditions belong to no domain"'}, v${major}.json has ${lineWant}`);
+  check(
+    `v${major}: the counts in §5 and §6 match v${major}.json`,
+    wrong.length === 0,
+    wrong.join("; "),
+  );
 }
 
 /**

@@ -33,6 +33,8 @@ A new or changed condition:
 - its entry in `v<N>.json` under `conditions` (identifier, list, text, where,
   role, domain, Adoption Loop step) and its list's count under `lists`;
 - a new identifier in its family; a retired identifier is never reused;
+- the counts in §5's opening table and in the §6 domain table, when a
+  condition is added, removed or moved;
 - in a major release, a crosswalk entry when its text changes.
 
 A new capacity domain:

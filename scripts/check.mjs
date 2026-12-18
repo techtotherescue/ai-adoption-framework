@@ -53,6 +53,10 @@
  *   - conditions that one row merges into one name carry, as `condition`,
  *     the id of one of them; they share one row, role, domain, and step;
  *   - ids may also skip a number an earlier major's crosswalk retired.
+ *   - the number of conditions per stage (§5's opening table), per domain
+ *     (the "Conditions" column of the §6 domain table) and on the stage
+ *     line matches the data, a merged condition counting once. Required
+ *     from v10 on.
  *
  * Then the CHANGELOG.md release record:
  *   - release headings read "## X.Y.Z — YYYY-MM-DD" (em dash) and every
@@ -321,6 +325,7 @@ function checkMajor(root, major) {
   const h2Headings = [...md.matchAll(/^## (.+)$/gm)];
   if (located) checkLocated(md, data, major, typed);
   if (typed) checkTyped(md, data, major);
+  if (typed) checkCounts(md, data, major);
   for (const list of located ? [] : lists) {
     const parts = list.heading.split(" › ");
     if (parts.length !== 2) {
@@ -800,6 +805,89 @@ function checkTyped(md, data, major) {
       );
     }
   }
+}
+
+/** The data rows of the markdown table whose header line starts with `header`, as cells. */
+function tableAfter(src, header) {
+  const lines = src.split("\n");
+  const at = lines.findIndex((l) => l.startsWith(header));
+  if (at < 0) return null;
+  const rows = [];
+  for (const l of lines.slice(at + 2)) {
+    if (!l.startsWith("|")) break;
+    rows.push(l.split("|").slice(1, -1).map((c) => c.trim()));
+  }
+  return rows;
+}
+
+const leadingInt = (cell) => Number(cell.match(/^\d+/)?.[0] ?? NaN);
+
+/**
+ * How many conditions each stage and each domain has, as v<N>.md states them
+ * (§5's opening table, the "Conditions" column of the §6 domain table, and
+ * the sentence on the stage line), against v<N>.json. A merged condition is
+ * one row, so it counts once. Required from v10 on; an earlier major is
+ * checked only if it has the tables.
+ */
+function checkCounts(md, data, major) {
+  const domainNames = DOMAIN_NAMES_BY_MAJOR[major] ?? {};
+  const rows = data.conditions.filter((c) => (c.condition ?? c.id) === c.id);
+  const stageOf = (c) => Number(c.where?.match(/^Stage (\d+)/)?.[1]);
+  const count = (f) => rows.filter(f).length;
+
+  const stages = tableAfter(
+    between(md, /^## 5\. /m, /^## Stage 1/m),
+    "| Stage | Stage line | Other deciding conditions | Readiness conditions |",
+  );
+  const domains = tableAfter(
+    between(md, /^## 6\. Adoption Capacity Domains/m, /^## 7\./m),
+    "| Capacity domain | Conditions |",
+  );
+  if (major < 10 && !stages && !domains) return;
+  check(
+    `v${major}: §5 opens with a table of conditions per stage`,
+    !!stages,
+    'no "| Stage | Stage line | Other deciding conditions | Readiness conditions |" table',
+  );
+  check(
+    `v${major}: the §6 domain table has a "Conditions" column`,
+    !!domains,
+    'no "| Capacity domain | Conditions |" table',
+  );
+
+  const roles = ["stage_line", "deciding", "readiness"];
+  const wrong = [];
+  const inJson = [...new Set(rows.filter((c) => roles.includes(c.role)).map(stageOf))];
+  const inTable = (stages ?? []).map((r) => leadingInt(r[0]));
+  for (const s of inJson) if (!inTable.includes(s)) wrong.push(`Stage ${s}: no row`);
+  for (const r of stages ?? []) {
+    const s = leadingInt(r[0]);
+    roles.forEach((role, i) => {
+      const want = count((c) => stageOf(c) === s && c.role === role);
+      if (leadingInt(r[i + 1] ?? "") !== want) wrong.push(`Stage ${s} ${role}: ${r[i + 1]}, v${major}.json has ${want}`);
+    });
+    const gates = (r[3] ?? "").match(/of which (\d+) are the gates for the people served/);
+    if (gates) {
+      const want = count(
+        (c) => stageOf(c) === s && c.role === "readiness" && c.where.endsWith("› Gates For The People Served"),
+      );
+      if (Number(gates[1]) !== want) wrong.push(`Stage ${s} gates: ${gates[1]}, v${major}.json has ${want}`);
+    }
+  }
+  for (const r of domains ?? []) {
+    const slug = Object.keys(domainNames).find((k) => domainNames[k] === r[0]);
+    const want = count((c) => c.domain === slug && ["deciding", "readiness"].includes(c.role));
+    if (!slug || leadingInt(r[1]) !== want) wrong.push(`${r[0]}: ${r[1]}, v${major}.json has ${want}`);
+  }
+  const line = md.match(/The (\d+) stage-line conditions belong to no domain/);
+  const lineWant = count((c) => c.role === "stage_line");
+  if (domains && Number(line?.[1]) !== lineWant)
+    wrong.push(`stage line: ${line ? line[1] : 'no sentence "The N stage-line conditions belong to no domain"'}, v${major}.json has ${lineWant}`);
+  check(
+    `v${major}: the counts in §5 and §6 match v${major}.json`,
+    wrong.length === 0,
+    wrong.join("; "),
+  );
 }
 
 /**

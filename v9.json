@@ -55,7 +55,7 @@
     {
       "list": "S4.def",
       "name": "Stage 4: placement, requirements, and typical traits",
-      "count": 7
+      "count": 10
     },
     {
       "list": "S5.def",
@@ -276,6 +276,27 @@
       "id": "S4.def.7",
       "list": "S4.def",
       "text": "Beneficiary-facing deployment may exist, but it is not required.",
+      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "role": "trait"
+    },
+    {
+      "id": "S4.def.8",
+      "list": "S4.def",
+      "text": "Staff treat AI-supported work in that workflow as the normal way of working, not an experiment.",
+      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "role": "trait"
+    },
+    {
+      "id": "S4.def.9",
+      "list": "S4.def",
+      "text": "Changes to the workflow come from its results and failures.",
+      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "role": "trait"
+    },
+    {
+      "id": "S4.def.10",
+      "list": "S4.def",
+      "text": "The organization knows what each such workflow costs to run and who keeps it running.",
       "where": "Stage 4: Innovating › What it looks like › Typical traits",
       "role": "trait"
     },

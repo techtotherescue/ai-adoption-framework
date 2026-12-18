@@ -822,6 +822,17 @@ function tableAfter(src, header) {
 
 const leadingInt = (cell) => Number(cell.match(/^\d+/)?.[0] ?? NaN);
 
+/** The stages in order. From v10 the framework names them and numbers none. */
+const STAGE_NAMES = ["Resisting", "Exploring", "Systematizing", "Innovating", "Enabling"];
+
+/** A stage's number from "Stage 3", "Stage 3: Systematizing", "3 Systematizing" or "Systematizing". */
+const stageNumber = (s) => {
+  const n = s.match(/^(?:Stage )?(\d+)/)?.[1];
+  if (n) return Number(n);
+  const i = STAGE_NAMES.indexOf(s.trim());
+  return i < 0 ? NaN : i + 1;
+};
+
 /**
  * How many conditions each stage and each domain has, as v<N>.md states them
  * (§5's opening table, the "Conditions" column of the §6 domain table, and
@@ -832,11 +843,11 @@ const leadingInt = (cell) => Number(cell.match(/^\d+/)?.[0] ?? NaN);
 function checkCounts(md, data, major) {
   const domainNames = DOMAIN_NAMES_BY_MAJOR[major] ?? {};
   const rows = data.conditions.filter((c) => (c.condition ?? c.id) === c.id);
-  const stageOf = (c) => Number(c.where?.match(/^Stage (\d+)/)?.[1]);
+  const stageOf = (c) => stageNumber(c.where?.split(":")[0].split(" › ")[0] ?? "");
   const count = (f) => rows.filter(f).length;
 
   const stages = tableAfter(
-    between(md, /^## 5\. /m, /^## Stage 1/m),
+    between(md, /^## 5\. /m, /^## (Stage 1|Resisting)\b/m),
     "| Stage | Stage line | Other deciding conditions | Readiness conditions |",
   );
   const domains = tableAfter(
@@ -858,10 +869,10 @@ function checkCounts(md, data, major) {
   const roles = ["stage_line", "deciding", "readiness"];
   const wrong = [];
   const inJson = [...new Set(rows.filter((c) => roles.includes(c.role)).map(stageOf))];
-  const inTable = (stages ?? []).map((r) => leadingInt(r[0]));
+  const inTable = (stages ?? []).map((r) => stageNumber(r[0]));
   for (const s of inJson) if (!inTable.includes(s)) wrong.push(`Stage ${s}: no row`);
   for (const r of stages ?? []) {
-    const s = leadingInt(r[0]);
+    const s = stageNumber(r[0]);
     roles.forEach((role, i) => {
       const want = count((c) => stageOf(c) === s && c.role === role);
       if (leadingInt(r[i + 1] ?? "") !== want) wrong.push(`Stage ${s} ${role}: ${r[i + 1]}, v${major}.json has ${want}`);

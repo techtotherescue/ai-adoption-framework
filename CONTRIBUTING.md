@@ -42,7 +42,7 @@ A new capacity domain:
 - a row in the §6 table, with its diagnostic question and typical support
   pathways;
 - its observable indicators in §6;
-- its conditions in the lists of Stages 3, 4 and 5;
+- its conditions in the lists of Systematizing, Innovating and Enabling;
 - a check that the order of recommendations in §7 still holds.
 
 Run `node scripts/check.mjs`: it checks that the text and `v<N>.json` agree.

@@ -6,7 +6,7 @@
   "citation": "Cite an identifier with its version, e.g. v9:S4.gate.7. Identifiers are never reused.",
   "roles": {
     "placement": {
-      "description": "Describes what places an organization at Stage 1; not a condition.",
+      "description": "Describes what places an organization at Resisting; not a condition.",
       "table": true,
       "domain": false,
       "loop_step": false
@@ -39,47 +39,47 @@
   "lists": [
     {
       "list": "S1.def",
-      "name": "Stage 1: what places an organization there, and its typical traits",
+      "name": "Resisting: what places an organization there, and its typical traits",
       "count": 4
     },
     {
       "list": "S2.def",
-      "name": "Stage 2: what places an organization there, and its typical traits",
+      "name": "Exploring: what places an organization there, and its typical traits",
       "count": 6
     },
     {
       "list": "S3.def",
-      "name": "Stage 3: placement, requirements, and typical traits",
+      "name": "Systematizing: placement, requirements, and typical traits",
       "count": 8
     },
     {
       "list": "S4.def",
-      "name": "Stage 4: placement, requirements, and typical traits",
+      "name": "Innovating: placement, requirements, and typical traits",
       "count": 10
     },
     {
       "list": "S5.def",
-      "name": "Stage 5: placement, requirements, and typical traits",
+      "name": "Enabling: placement, requirements, and typical traits",
       "count": 9
     },
     {
       "list": "S3.signal",
-      "name": "Stage 3 readiness checklist (v6: Stage 3 completion signals)",
+      "name": "Systematizing readiness checklist (v6: Stage 3 completion signals)",
       "count": 17
     },
     {
       "list": "S4.gate",
-      "name": "Stage 4 operating gates: two requirements and the Stage 4 readiness checklist",
+      "name": "Innovating operating gates: two requirements and the Innovating readiness checklist",
       "count": 17
     },
     {
       "list": "S4.exposure",
-      "name": "Stage 4 gates for the people the organization serves (v6: additional gates for beneficiary or external exposure)",
+      "name": "Gates for the people the organization serves, in the Systematizing readiness checklist (v6: additional gates for beneficiary or external exposure)",
       "count": 7
     },
     {
       "list": "S5.guardrail",
-      "name": "Stage 5 guardrails: placement, requirements, and the Stage 5 readiness checklist",
+      "name": "Enabling guardrails: placement, requirements, and the Enabling readiness checklist",
       "count": 13
     }
   ],
@@ -88,70 +88,70 @@
       "id": "S1.def.1",
       "list": "S1.def",
       "text": "Deep skepticism or active avoidance of AI tools.",
-      "where": "Stage 1: Resisting › What it looks like › Typical traits",
+      "where": "Resisting › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S1.def.2",
       "list": "S1.def",
       "text": "Concerns about job replacement, ethics, privacy, bias, dignity, or mission authenticity.",
-      "where": "Stage 1: Resisting › What it looks like › Typical traits",
+      "where": "Resisting › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S1.def.4",
       "list": "S1.def",
       "text": "AI is understood mainly as a threat, distraction, or hype cycle.",
-      "where": "Stage 1: Resisting › What it looks like › Typical traits",
+      "where": "Resisting › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S1.def.6",
       "list": "S1.def",
       "text": "The organization does not use AI in its work. AI has at most been discussed.",
-      "where": "Stage 1: Resisting › Placement",
+      "where": "Resisting › Placement",
       "role": "placement"
     },
     {
       "id": "S2.def.1",
       "list": "S2.def",
       "text": "Individuals use general AI tools for writing, research, summarization, reports, administration, analysis, or ideation.",
-      "where": "Stage 2: Exploring › What it looks like › Typical traits",
+      "where": "Exploring › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S2.def.2",
       "list": "S2.def",
       "text": "Usage is fragmented and uneven.",
-      "where": "Stage 2: Exploring › What it looks like › Typical traits",
+      "where": "Exploring › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S2.def.3",
       "list": "S2.def",
       "text": "Early champions share wins informally.",
-      "where": "Stage 2: Exploring › What it looks like › Typical traits",
+      "where": "Exploring › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S2.def.4",
       "list": "S2.def",
       "text": "The organization has no coherent operating model.",
-      "where": "Stage 2: Exploring › What it looks like › Typical traits",
+      "where": "Exploring › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S2.def.5",
       "list": "S2.def",
       "text": "Experiments may occur in real workflows but are not yet repeatable organizational practice.",
-      "where": "Stage 2: Exploring › What it looks like › Typical traits",
+      "where": "Exploring › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S2.def.7",
       "list": "S2.def",
       "text": "People use AI in their own work, however unevenly.",
-      "where": "Stage 2: Exploring › Placement",
+      "where": "Exploring › Placement",
       "role": "stage_line",
       "loop_step": 1
     },
@@ -159,7 +159,7 @@
       "id": "S3.def.1",
       "list": "S3.def",
       "text": "AI use becomes expected in selected areas rather than exceptional.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 6
@@ -168,14 +168,14 @@
       "id": "S3.def.2",
       "list": "S3.def",
       "text": "The organization standardizes tools, licenses, practices, and safe-use norms.",
-      "where": "Stage 3: Systematizing › What it looks like › Typical traits",
+      "where": "Systematizing › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S3.def.3",
       "list": "S3.def",
       "text": "A named AI owner, champion, or adoption group has time set aside for this work, or can decide whether a pilot starts, changes, or stops.",
-      "where": "Stage 3: Systematizing › Placement",
+      "where": "Systematizing › Placement",
       "role": "deciding",
       "domain": "leadership_ownership",
       "loop_step": 6
@@ -184,28 +184,28 @@
       "id": "S3.def.4",
       "list": "S3.def",
       "text": "The organization prioritizes workflows deliberately.",
-      "where": "Stage 3: Systematizing › What it looks like › Typical traits",
+      "where": "Systematizing › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S3.def.5",
       "list": "S3.def",
       "text": "It can run the Adoption Loop on selected workflows.",
-      "where": "Stage 3: Systematizing › What it looks like › Typical traits",
+      "where": "Systematizing › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S3.def.6",
       "list": "S3.def",
       "text": "Most adoption remains internal, but pilots may include mission-critical work if risk and ownership are appropriate.",
-      "where": "Stage 3: Systematizing › What it looks like › Typical traits",
+      "where": "Systematizing › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S3.def.7",
       "list": "S3.def",
       "text": "The organization runs AI pilots on selected workflows, or has run the Adoption Loop on them more than once.",
-      "where": "Stage 3: Systematizing › Placement",
+      "where": "Systematizing › Placement",
       "role": "stage_line",
       "loop_step": 3
     },
@@ -213,7 +213,7 @@
       "id": "S3.def.8",
       "list": "S3.def",
       "text": "People share what works and what fails across the organization.",
-      "where": "Stage 3: Systematizing › Placement",
+      "where": "Systematizing › Placement",
       "role": "deciding",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -222,7 +222,7 @@
       "id": "S4.def.1",
       "list": "S4.def",
       "text": "AI is integral to a workflow that matters to mission delivery or organizational performance.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "stage_line",
       "loop_step": 2
     },
@@ -230,7 +230,7 @@
       "id": "S4.def.2",
       "list": "S4.def",
       "text": "The workflow is redesigned rather than merely supplemented with an AI tool.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "people_workflows_change",
       "loop_step": 5,
@@ -240,7 +240,7 @@
       "id": "S4.def.3",
       "list": "S4.def",
       "text": "Human roles, review, escalation, and exception handling are explicit.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "people_workflows_change",
       "loop_step": 5,
@@ -250,7 +250,7 @@
       "id": "S4.def.4",
       "list": "S4.def",
       "text": "The workflow operates repeatedly outside a temporary demo environment.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "stage_line",
       "loop_step": 6
     },
@@ -258,7 +258,7 @@
       "id": "S4.def.5",
       "list": "S4.def",
       "text": "Evidence is used to improve the workflow.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -267,7 +267,7 @@
       "id": "S4.def.6",
       "list": "S4.def",
       "text": "Governance, maintenance, dependency, and failure handling are active operating practices.",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "governance_risk",
       "loop_step": 6
@@ -276,42 +276,42 @@
       "id": "S4.def.7",
       "list": "S4.def",
       "text": "Beneficiary-facing deployment may exist, but it is not required.",
-      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "where": "Innovating › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S4.def.8",
       "list": "S4.def",
       "text": "Staff treat AI-supported work in that workflow as the normal way of working, not an experiment.",
-      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "where": "Innovating › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S4.def.9",
       "list": "S4.def",
       "text": "Changes to the workflow come from its results and failures.",
-      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "where": "Innovating › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S4.def.10",
       "list": "S4.def",
       "text": "The organization knows what each such workflow costs to run and who keeps it running.",
-      "where": "Stage 4: Innovating › What it looks like › Typical traits",
+      "where": "Innovating › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S5.def.1",
       "list": "S5.def",
       "text": "AI capacity serves beyond the organization's own boundaries.",
-      "where": "Stage 5: Enabling › What it looks like › Typical traits",
+      "where": "Enabling › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S5.def.2",
       "list": "S5.def",
       "text": "The organization creates reusable tools, datasets, context assets, standards, playbooks, APIs, protocols, services, or learning systems.",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "stage_line",
       "loop_step": 7,
       "condition": "S5.def.7"
@@ -320,7 +320,7 @@
       "id": "S5.def.3",
       "list": "S5.def",
       "text": "Other organizations obtain demonstrated value from the capability.",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "deciding",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -329,28 +329,28 @@
       "id": "S5.def.4",
       "list": "S5.def",
       "text": "Success is measured partly by how others adopt, improve, or move faster.",
-      "where": "Stage 5: Enabling › What it looks like › Typical traits",
+      "where": "Enabling › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S5.def.5",
       "list": "S5.def",
       "text": "The organization has legitimacy and credibility to support others.",
-      "where": "Stage 5: Enabling › What it looks like › Typical traits",
+      "where": "Enabling › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S5.def.6",
       "list": "S5.def",
       "text": "AI capability is distributed across leadership, product/program, operations, adoption, and technical functions.",
-      "where": "Stage 5: Enabling › What it looks like › Typical traits",
+      "where": "Enabling › What it looks like › Typical traits",
       "role": "trait"
     },
     {
       "id": "S5.def.7",
       "list": "S5.def",
       "text": "At least two independent organizations use one of them in their own work today.",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "stage_line",
       "loop_step": 7,
       "condition": "S5.def.7"
@@ -359,7 +359,7 @@
       "id": "S5.def.8",
       "list": "S5.def",
       "text": "Both cover the capability others use.",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "deciding",
       "domain": "resources_sustainability",
       "loop_step": 6,
@@ -369,7 +369,7 @@
       "id": "S5.def.9",
       "list": "S5.def",
       "text": "Safeguards that someone checks regularly, with a plan for when one fails.",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -378,7 +378,7 @@
       "id": "S3.signal.2",
       "list": "S3.signal",
       "text": "Shared licenses or approved tool stack.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -387,7 +387,7 @@
       "id": "S3.signal.3",
       "list": "S3.signal",
       "text": "Team education and learning rhythm.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 1
@@ -396,7 +396,7 @@
       "id": "S3.signal.4",
       "list": "S3.signal",
       "text": "Written safe-use and data-handling rules that staff can find.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 3
@@ -405,7 +405,7 @@
       "id": "S3.signal.5",
       "list": "S3.signal",
       "text": "Workflow and use-case prioritization.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership",
       "loop_step": 2
@@ -414,7 +414,7 @@
       "id": "S3.signal.6",
       "list": "S3.signal",
       "text": "Baseline and intended outcome for priority workflows.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 2
@@ -423,7 +423,7 @@
       "id": "S3.signal.7",
       "list": "S3.signal",
       "text": "Data/context inventory and maintenance responsibility.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "data_context",
       "loop_step": 4
@@ -432,7 +432,7 @@
       "id": "S3.signal.8",
       "list": "S3.signal",
       "text": "Explicit map of changing tasks, roles, review, and exceptions.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 5
@@ -441,7 +441,7 @@
       "id": "S3.signal.9",
       "list": "S3.signal",
       "text": "Technical support model.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -450,7 +450,7 @@
       "id": "S3.signal.10",
       "list": "S3.signal",
       "text": "Vendor and partner dependency view.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 4
@@ -459,7 +459,7 @@
       "id": "S3.signal.11",
       "list": "S3.signal",
       "text": "Budget, credits, and protected implementation time.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "resources_sustainability",
       "loop_step": 6
@@ -468,7 +468,7 @@
       "id": "S3.signal.12",
       "list": "S3.signal",
       "text": "A review of AI work at a set interval, such as monthly.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership",
       "loop_step": 7
@@ -477,7 +477,7 @@
       "id": "S3.signal.13",
       "list": "S3.signal",
       "text": "Criteria for deciding which workflows are ready for operational deployment.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -487,7 +487,7 @@
       "list": "S3.signal",
       "text": "A successor arranged, so the work survives their leaving.",
       "applies": "Where there is an AI owner",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership",
       "loop_step": 6
@@ -496,7 +496,7 @@
       "id": "S3.signal.15",
       "list": "S3.signal",
       "text": "The people who do the work take part in shaping how AI is used.",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 5
@@ -506,7 +506,7 @@
       "list": "S3.signal",
       "text": "Someone independent checks its quality, and a handover is agreed.",
       "applies": "Where the work is done pro bono",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -516,7 +516,7 @@
       "list": "S3.signal",
       "text": "Results are judged by outcomes, not by the volume of output.",
       "applies": "Where the organization measures its AI work",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -526,7 +526,7 @@
       "list": "S3.signal",
       "text": "At least two people answered, and they agree on the deciding answers of this stage and of the stages below.",
       "applies": "Where this is the organization's stage when this condition is left out",
-      "where": "Stage 3: Systematizing › Readiness checklist",
+      "where": "Systematizing › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership"
     },
@@ -534,7 +534,7 @@
       "id": "S4.gate.1",
       "list": "S4.gate",
       "text": "a defined user need and intended outcome;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 2
@@ -543,7 +543,7 @@
       "id": "S4.gate.2",
       "list": "S4.gate",
       "text": "a baseline and evaluation plan;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 2
@@ -552,7 +552,7 @@
       "id": "S4.gate.3",
       "list": "S4.gate",
       "text": "accountable AI adoption and technical ownership;",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "leadership_ownership",
       "loop_step": 6
@@ -561,7 +561,7 @@
       "id": "S4.gate.5",
       "list": "S4.gate",
       "text": "data/context ownership and quality controls;",
-      "where": "Stage 4: Innovating › Placement",
+      "where": "Innovating › Placement",
       "role": "deciding",
       "domain": "data_context",
       "loop_step": 6
@@ -570,7 +570,7 @@
       "id": "S4.gate.6",
       "list": "S4.gate",
       "text": "a risk and consequence assessment;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -579,7 +579,7 @@
       "id": "S4.gate.7",
       "list": "S4.gate",
       "text": "human review, escalation, exception, and appeal rules where relevant;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -588,7 +588,7 @@
       "id": "S4.gate.8",
       "list": "S4.gate",
       "text": "security and privacy stance;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -597,7 +597,7 @@
       "id": "S4.gate.9",
       "list": "S4.gate",
       "text": "monitoring after deployment;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 6
@@ -606,7 +606,7 @@
       "id": "S4.gate.10",
       "list": "S4.gate",
       "text": "staff or user acceptability checks;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 4
@@ -615,7 +615,7 @@
       "id": "S4.gate.11",
       "list": "S4.gate",
       "text": "maintenance and incident ownership;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -624,7 +624,7 @@
       "id": "S4.gate.12",
       "list": "S4.gate",
       "text": "cost and consumption controls;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "resources_sustainability",
       "loop_step": 6
@@ -633,7 +633,7 @@
       "id": "S4.gate.13",
       "list": "S4.gate",
       "text": "vendor, model, data, and partner dependency review;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 4
@@ -642,7 +642,7 @@
       "id": "S4.gate.14",
       "list": "S4.gate",
       "text": "portability, rollback, or migration path;",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -651,7 +651,7 @@
       "id": "S4.gate.15",
       "list": "S4.gate",
       "text": "a decision process for continuation, expansion, constraint, or retirement.",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership",
       "loop_step": 7
@@ -660,7 +660,7 @@
       "id": "S4.gate.16",
       "list": "S4.gate",
       "text": "A review of failures and a learning cadence after deployment.",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -670,7 +670,7 @@
       "list": "S4.gate",
       "text": "A plan for continuing the work when it ends.",
       "applies": "Where the deployment depends on temporary funding",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "resources_sustainability",
       "loop_step": 6
@@ -680,7 +680,7 @@
       "list": "S4.gate",
       "text": "At least two people answered, and they agree on the deciding answers of this stage and of the stages below.",
       "applies": "Where this is the organization's stage when this condition is left out",
-      "where": "Stage 4: Innovating › Readiness checklist",
+      "where": "Innovating › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership"
     },
@@ -689,7 +689,7 @@
       "list": "S4.exposure",
       "text": "participation by affected users or credible representatives;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -699,7 +699,7 @@
       "list": "S4.exposure",
       "text": "documented limits on automated decisions;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -709,7 +709,7 @@
       "list": "S4.exposure",
       "text": "qualified and accountable human review;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -719,7 +719,7 @@
       "list": "S4.exposure",
       "text": "a clear method to question, correct, or appeal outcomes where relevant;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 5
@@ -729,7 +729,7 @@
       "list": "S4.exposure",
       "text": "testing for exclusion, bias, and differential harm;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 4
@@ -739,7 +739,7 @@
       "list": "S4.exposure",
       "text": "communication that makes the role of AI understandable;",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -749,7 +749,7 @@
       "list": "S4.exposure",
       "text": "safeguards appropriate to the political and surveillance environment.",
       "applies": "Where AI affects the people served",
-      "where": "Stage 3: Systematizing › Readiness checklist › Gates For The People Served",
+      "where": "Systematizing › Readiness checklist › Gates For The People Served",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -758,7 +758,7 @@
       "id": "S5.guardrail.1",
       "list": "S5.guardrail",
       "text": "demonstrated demand from other organizations;",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "stage_line",
       "loop_step": 7,
       "condition": "S5.def.7"
@@ -767,7 +767,7 @@
       "id": "S5.guardrail.2",
       "list": "S5.guardrail",
       "text": "mission-control guardrails;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -776,7 +776,7 @@
       "id": "S5.guardrail.3",
       "list": "S5.guardrail",
       "text": "sustainable funding;",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "deciding",
       "domain": "resources_sustainability",
       "loop_step": 6,
@@ -786,7 +786,7 @@
       "id": "S5.guardrail.4",
       "list": "S5.guardrail",
       "text": "standards and governance;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 6
@@ -795,7 +795,7 @@
       "id": "S5.guardrail.5",
       "list": "S5.guardrail",
       "text": "maintenance and incident capacity;",
-      "where": "Stage 5: Enabling › Placement",
+      "where": "Enabling › Placement",
       "role": "deciding",
       "domain": "resources_sustainability",
       "loop_step": 6,
@@ -805,7 +805,7 @@
       "id": "S5.guardrail.6",
       "list": "S5.guardrail",
       "text": "distribution and implementation partnerships;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "resources_sustainability",
       "loop_step": 7
@@ -814,7 +814,7 @@
       "id": "S5.guardrail.7",
       "list": "S5.guardrail",
       "text": "clear ownership and accountability;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership",
       "loop_step": 6
@@ -823,7 +823,7 @@
       "id": "S5.guardrail.8",
       "list": "S5.guardrail",
       "text": "partner and corporate influence boundaries;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -832,7 +832,7 @@
       "id": "S5.guardrail.9",
       "list": "S5.guardrail",
       "text": "support model for adopters;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "people_workflows_change",
       "loop_step": 5
@@ -841,7 +841,7 @@
       "id": "S5.guardrail.10",
       "list": "S5.guardrail",
       "text": "interoperability and portability strategy;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "technology_resilience",
       "loop_step": 6
@@ -850,7 +850,7 @@
       "id": "S5.guardrail.11",
       "list": "S5.guardrail",
       "text": "evidence that the infrastructure improves adoption or outcomes;",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "evidence_learning",
       "loop_step": 7
@@ -859,7 +859,7 @@
       "id": "S5.guardrail.12",
       "list": "S5.guardrail",
       "text": "credibility with the communities and organizations affected.",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "governance_risk",
       "loop_step": 1
@@ -869,7 +869,7 @@
       "list": "S5.guardrail",
       "text": "At least two people answered, and they agree on the deciding answers of this stage and of the stages below.",
       "applies": "Where this is the organization's stage when this condition is left out",
-      "where": "Stage 5: Enabling › Readiness checklist",
+      "where": "Enabling › Readiness checklist",
       "role": "readiness",
       "domain": "leadership_ownership"
     }

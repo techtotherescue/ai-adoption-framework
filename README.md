@@ -32,7 +32,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 **10.1.0**, proposed, not yet approved. [`v10.md`](v10.md) is the framework
 text, written for the people who run and staff social impact organizations,
-with two diagrams in [`images/`](images). From v10 the framework is the text
+with three diagrams in [`images/`](images). From v10 the framework is the text
 alone: there is no `v10.json`. The conditions, their identifiers and the
 rules that turn answers into a result move to the AI Adoption Navigator's
 assessment specification. Until 10.1.0 is released, 9.4.0 above is the

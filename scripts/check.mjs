@@ -4,6 +4,11 @@
  * condition identifiers) against itself, and guards CHANGELOG.md's release
  * record against both.
  *
+ * From v10 on (TEXT_ONLY_FROM), a major is the text alone: v<N>.md with no
+ * v<N>.json. Its conditions, their identifiers and the scoring rules live in
+ * the AI Adoption Navigator's assessment specification. For such a major only
+ * the release rules below apply, and its release hash covers v<N>.md alone.
+ *
  * For every v<N>.md / v<N>.json pair present in the repo root (there is only
  * v6 today, but nothing here is hardcoded to that):
  *   - every condition's text appears verbatim (case/punctuation-insensitive)
@@ -138,13 +143,27 @@ const between = (src, from, to) => {
   return src.slice(bodyStart, b < 0 ? undefined : bodyStart + b);
 };
 
+/** From this major on, the framework is the text alone: v<N>.md, no v<N>.json. */
+export const TEXT_ONLY_FROM = 10;
+export const isTextOnly = (major) => major >= TEXT_ONLY_FROM;
+
+/** The files a major's release covers, in hash order. */
+export const releaseFiles = (major) =>
+  isTextOnly(major) ? [`v${major}.md`] : [`v${major}.md`, `v${major}.json`];
+
 /**
  * The release hash: sha256 over the raw bytes of v<major>.md followed by the
  * raw bytes of v<major>.json, concatenated and hashed once — not hashed
- * separately, not read as text. Exported so scripts/release.mjs computes the
- * same hash it writes into the CHANGELOG.md skeleton.
+ * separately, not read as text. A text-only major (v10 on) hashes v<major>.md
+ * alone. Exported so scripts/release.mjs computes the same hash it writes
+ * into the CHANGELOG.md skeleton.
  */
 export function computeReleaseHash(root, major) {
+  if (isTextOnly(major)) {
+    return createHash("sha256")
+      .update(readFileSync(path.join(root, `v${major}.md`)))
+      .digest("hex");
+  }
   const md = readFileSync(path.join(root, `v${major}.md`));
   const json = readFileSync(path.join(root, `v${major}.json`));
   return createHash("sha256")
@@ -190,6 +209,16 @@ function discoverMajors(root) {
   for (const n of all) {
     const hasMd = mdMajors.has(n);
     const hasJson = jsonMajors.has(n);
+    if (isTextOnly(n)) {
+      check(`v${n}: v${n}.md is present`, hasMd, `v${n}.md is missing`);
+      check(
+        `v${n}: no v${n}.json`,
+        !hasJson,
+        `from v${TEXT_ONLY_FROM} the framework is the text alone; its conditions are in the Navigator's assessment specification`,
+      );
+      if (hasMd) majors.push(n);
+      continue;
+    }
     check(
       `v${n}: both v${n}.md and v${n}.json are present`,
       hasMd && hasJson,
@@ -1062,7 +1091,7 @@ function checkChangelog(root, majors) {
     check(
       `v${major}: has at least one released entry in CHANGELOG.md`,
       ownReleases.length > 0,
-      `v${major}.md and v${major}.json exist, but no "## ${major}.Y.Z — YYYY-MM-DD" heading was found — an unreleased draft in a released-only repository`,
+      `${releaseFiles(major).join(" and ")} ${releaseFiles(major).length > 1 ? "exist" : "exists"}, but no "## ${major}.Y.Z — YYYY-MM-DD" heading was found — an unreleased draft in a released-only repository`,
     );
     if (ownReleases.length === 0) continue;
 
@@ -1085,10 +1114,11 @@ function checkChangelog(root, majors) {
     );
     if (shaMatch) {
       const expected = computeReleaseHash(root, major);
+      const files = releaseFiles(major);
       check(
-        `${newestForMajor.version}: SHA-256 matches sha256(v${major}.md bytes + v${major}.json bytes)`,
+        `${newestForMajor.version}: SHA-256 matches sha256(${files.map((f) => `${f} bytes`).join(" + ")})`,
         shaMatch[1] === expected,
-        `CHANGELOG.md has ${shaMatch[1]}, computed ${expected} — v${major}.md or v${major}.json changed since this release was recorded`,
+        `CHANGELOG.md has ${shaMatch[1]}, computed ${expected} — ${files.join(" or ")} changed since this release was recorded`,
       );
     }
   }
@@ -1169,7 +1199,11 @@ function checkChangelog(root, majors) {
 
 function main() {
   const majors = discoverMajors(ROOT);
-  for (const major of majors) checkMajor(ROOT, major);
+  for (const major of majors) {
+    if (isTextOnly(major))
+      console.log(`\n── v${major}: the text alone, no condition data to check`);
+    else checkMajor(ROOT, major);
+  }
   checkChangelog(ROOT, majors);
 
   if (failures) {

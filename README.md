@@ -28,6 +28,16 @@ Earlier major releases stay published: v8 (8.0.0), [`v8.md`](v8.md) and
 
 See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
+## Next release (proposed)
+
+**10.1.0**, proposed, not yet approved. [`v10.md`](v10.md) is the framework
+text, written for the people who run and staff social impact organizations,
+with two diagrams in [`images/`](images). From v10 the framework is the text
+alone: there is no `v10.json`. The conditions, their identifiers and the
+rules that turn answers into a result move to the AI Adoption Navigator's
+assessment specification. Until 10.1.0 is released, 9.4.0 above is the
+current release and the identifiers below apply to it.
+
 ## Citing a condition
 
 Cite a condition by its identifier and version, for example `v9:S4.gate.7`.

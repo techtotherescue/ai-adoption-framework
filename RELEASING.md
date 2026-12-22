@@ -14,8 +14,11 @@ Taraszka (Tech To The Rescue), write it. This is how a release is made.
    recorded v6 as its authors had already released it, so one approval
    sufficed.
 3. **Number and changelog.** The release gets its number (major, minor, or
-   patch) and a CHANGELOG.md entry. A major release also gets a crosswalk
-   from the previous identifiers, in `v<N>.json` under `crosswalk`.
+   patch) and a CHANGELOG.md entry. Up to v9, a major release also gets a
+   crosswalk from the previous identifiers, in `v<N>.json` under
+   `crosswalk`. From v10 the framework is the text alone, `v<N>.md`; its
+   conditions and their identifiers are in the AI Adoption Navigator's
+   assessment specification.
 4. **Publish.** The release is published. Each tool that reads the framework
    reviews it on its own side.
 
@@ -56,6 +59,12 @@ The release hash covers the text and the identifiers together:
 
 ```
 cat v6.md v6.json | shasum -a 256
+```
+
+From v10, a release has no JSON file and the hash covers the text alone:
+
+```
+shasum -a 256 v10.md
 ```
 
 The CHANGELOG.md entry for each release records this hash.

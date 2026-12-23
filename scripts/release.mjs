@@ -6,7 +6,8 @@
  * already-released entry: a heading dated today, a `Changes:` placeholder,
  * the SHA-256 hash of the v<major>.md / v<major>.json pair matching
  * <version>'s major (scripts/check.mjs's `computeReleaseHash`, same recipe
- * as `cat v<major>.md v<major>.json | shasum -a 256`), and `Approved: TODO`.
+ * as `cat v<major>.md v<major>.json | shasum -a 256`; from v10 on, v<major>.md
+ * alone), and `Approved: TODO`.
  *
  * This script writes `Approved: TODO` and nothing more — it never writes a
  * name into `Approved:`. That line is written by hand, by an author, once
@@ -14,8 +15,9 @@
  * scripts/check.mjs with a message saying so, on purpose.
  *
  * Refuses when <version> is not strictly greater than the newest version
- * already recorded in CHANGELOG.md, or when v<major>.md / v<major>.json for
- * <version>'s major does not exist in the repo.
+ * already recorded in CHANGELOG.md, or when the files <version>'s major
+ * releases (v<major>.md and v<major>.json; from v10 on, v<major>.md alone) do
+ * not exist in the repo.
  *
  * Env:
  *   FRAMEWORK_CHECK_ROOT   overrides the repo root this script writes into
@@ -27,7 +29,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { computeReleaseHash } from "./check.mjs";
+import { computeReleaseHash, releaseFiles } from "./check.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,15 +46,11 @@ if (!arg || !/^\d+\.\d+\.\d+$/.test(arg)) {
 const version = arg;
 const major = Number(version.split(".")[0]);
 
-const mdPath = path.join(ROOT, `v${major}.md`);
-const jsonPath = path.join(ROOT, `v${major}.json`);
+const files = releaseFiles(major);
 try {
-  readFileSync(mdPath);
-  readFileSync(jsonPath);
+  for (const f of files) readFileSync(path.join(ROOT, f));
 } catch {
-  console.error(
-    `No v${major}.md / v${major}.json pair in ${ROOT} for major ${major} — refusing.`,
-  );
+  console.error(`No ${files.join(" / ")} in ${ROOT} for major ${major} — refusing.`);
   process.exit(1);
 }
 
@@ -92,7 +90,7 @@ const date = [
 
 const skeleton =
   `## ${version} — ${date}\n\n` +
-  `Changes: <describe what changed in v${major}.md / v${major}.json since ${newest ?? "(first release)"}>\n\n` +
+  `Changes: <describe what changed in ${files.join(" / ")} since ${newest ?? "(first release)"}>\n\n` +
   `SHA-256: ${hash}\n\n` +
   `Approved: TODO\n\n`;
 

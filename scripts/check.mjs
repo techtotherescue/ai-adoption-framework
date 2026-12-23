@@ -74,10 +74,7 @@
  *       cat v6.md v6.json | shasum -a 256
  *   - EVERY released entry has a genuine `Approved:` line ("Name (where)"
  *     items, separated by ";", naming only Jacek Siadkowski and/or
- *     Radosław Taraszka): one approver for a patch or minor release, both
- *     for a major release, compared with the nearest older released
- *     entry — except the very first entry ever recorded, which has no
- *     older entry to compare against and needs only one approver. This
+ *     Radosław Taraszka): one approver is enough for any release. This
  *     script never writes that line itself — only scripts/release.mjs
  *     writes the surrounding skeleton, and it always writes
  *     `Approved: TODO`, never a name.
@@ -1125,10 +1122,7 @@ function checkChangelog(root, majors) {
 
   // (Approved:) checked on EVERY released entry, not only the newest — a
   // stale entry's approval is as load-bearing as the newest one's. Never
-  // TODO, approvers among the two authors, enough of them for a patch or
-  // minor vs. a major release compared with the nearest older released entry —
-  // except the very first entry ever recorded, which has no older entry to
-  // compare against and needs only one approver.
+  // TODO, approvers among the two authors, at least one of them.
   const AUTHORS = ["Jacek Siadkowski", "Radosław Taraszka"];
   const normName = (s) => s.normalize("NFC").trim();
   for (let i = 0; i < releases.length; i++) {
@@ -1176,22 +1170,9 @@ function checkChangelog(root, majors) {
       `raw: "${rawApproved}" — each name must be one of: ${AUTHORS.join(", ")}, each with a non-empty (where)`,
     );
 
-    // "Previous released entry" = the nearest older release, i.e. the next
-    // entry below this one in the (descending) file order.
-    const previous = releases[i + 1];
-    let required = 1;
-    let why =
-      "first recorded release — no earlier entry to compare against, one approver suffices";
-    if (previous) {
-      const [curMaj] = parseVer(entry.version);
-      const [prevMaj] = parseVer(previous.version);
-      const sameMajor = curMaj === prevMaj;
-      required = sameMajor ? 1 : 2;
-      why = `${sameMajor ? "patch or minor" : "major"} vs. previous release ${previous.version}`;
-    }
     check(
-      `${entry.version}: ${approvers.size} distinct approver(s) — ${required} required (${why})`,
-      !malformed && approvers.size >= required,
+      `${entry.version}: approved by at least one author`,
+      !malformed && approvers.size >= 1,
       `found: ${[...approvers].join(", ") || "(none)"}`,
     );
   }

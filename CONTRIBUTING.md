@@ -37,7 +37,7 @@ Adoption Navigator's [assessment specification](https://navigator.techtotherescu
   that says the same thing. It goes through the checks in
   [RELEASING.md](RELEASING.md), Writing and checking the text.
 - **A change to a condition or a rule** is made in the Navigator's
-  specification. The authors still approve it. Check whether the text has to
+  specification. An author still approves it. Check whether the text has to
   change with it.
 
 ### Up to v9

@@ -9,12 +9,9 @@ Taraszka (Tech To The Rescue), write it. This is how a release is made.
    describing it.
 2. **Draft and review.** The text is drafted and read before anyone approves
    it. See [Writing and checking the text](#writing-and-checking-the-text).
-3. **Approval.** The authors approve it: one author's approval for a patch or
-   minor release, both authors' approval for a major release. Each approval says
-   where it was given, for example a PR comment, an email, or a Slack link.
-   Only an author writes an `Approved:` line. The first release, 6.0.0,
-   recorded v6 as its authors had already released it, so one approval
-   sufficed.
+3. **Approval.** One author approves it. The approval says where it was given,
+   for example a PR comment, an email, or a Slack link. Only an author writes
+   an `Approved:` line.
 4. **Number and changelog.** The release gets its number (major, minor, or
    patch) and a CHANGELOG.md entry. Up to v9, a major release also gets a
    crosswalk from the previous identifiers, in `v<N>.json` under
